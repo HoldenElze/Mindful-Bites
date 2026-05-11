@@ -1,0 +1,100 @@
+const mealForm = document.querySelector("#meal-form");
+const mealInput = document.querySelector("#meal-input");
+const hungerLevel = document.querySelector("#hunger-level");
+const hungerReadout = document.querySelector("#hunger-readout");
+const exampleButton = document.querySelector("#example-button");
+const saveMealButton = document.querySelector("#save-meal");
+const scoreTitle = document.querySelector("#score-title");
+const scoreRing = document.querySelector("#score-ring");
+const scoreNumber = document.querySelector("#score-number");
+const signalGrid = document.querySelector("#signal-grid");
+const insights = document.querySelector("#insights");
+const nextStep = document.querySelector("#next-step");
+const mealLogList = document.querySelector("#meal-log-list");
+const saveStatus = document.querySelector("#save-status");
+
+const STORAGE_KEY = "nourishiq-meal-log";
+
+const keywordGroups = {
+  plants: [
+    "vegetable",
+    "vegetables",
+    "veggie",
+    "veggies",
+    "greens",
+    "spinach",
+    "kale",
+    "arugula",
+    "romaine",
+    "lettuce",
+    "broccoli",
+    "pepper",
+    "peppers",
+    "tomato",
+    "tomatoes",
+    "cucumber",
+    "carrot",
+    "carrots",
+    "zucchini",
+    "cauliflower",
+    "cabbage",
+    "mushroom",
+    "mushrooms",
+    "onion",
+    "salsa",
+    "herbs",
+    "salad",
+    "berries",
+    "apple",
+    "banana",
+    "orange",
+    "avocado",
+    "fruit"
+  ],
+  protein: [
+    "salmon",
+    "fish",
+    "chicken",
+    "turkey",
+    "egg",
+    "eggs",
+    "tofu",
+    "tempeh",
+    "beans",
+    "lentils",
+    "chickpeas",
+    "yogurt",
+    "greek yogurt",
+    "cottage cheese",
+    "tuna",
+    "shrimp",
+    "edamame",
+    "protein"
+  ],
+  fiber: [
+    "beans",
+    "lentils",
+    "chickpeas",
+    "oats",
+    "oatmeal",
+    "quinoa",
+    "brown rice",
+    "whole grain",
+    "whole wheat",
+    "barley",
+    "farro",
+    "sweet potato",
+    "potato",
+    "seeds",
+    "chia",
+    "flax",
+    "nuts"
+  ],
+  fats: ["olive oil", "avocado", "nuts", "almonds", "walnuts", "seeds", "tahini", "salmon"],
+  hydration: ["water", "seltzer", "tea", "unsweetened", "sparkling water"],
+  cautions: [
+    "fried",
+    "fries",
+    "soda",
+    "cola",
+    "candy",
